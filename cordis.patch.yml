@@ -1,0 +1,22 @@
+# dsh-budget-guard — Cordis bundle layer.
+# Applies one row after every bundle layer; the profile's own cordis.patch.yml
+# still wins over this row when it targets the same id. Remove the bundle (or
+# delete this layer) to roll back completely.
+#
+# Per-turn budget = steps of this turn + full input context of the last request
+# (inputTokens + cacheReadTokens + cacheWriteTokens). Tiered defaults:
+#   child (delegationDepth >= 1): soft 50 / 110_000, hard 80 / 140_000
+#   root  (delegationDepth == 0): soft 60 / 120_000, hard 140 / 165_000
+#   [LONG-RUN] root:              soft 100 / 135_000, hard 200 / 180_000
+# At the hard limit `run_code` and `handoff_session` stay callable, read-only
+# tools pass, and each inner bash/write/edit/apply_patch call is judged on its
+# own; writes are limited to refactor/handoffs/*.md, ~/.dsh/bus and .agent-bus.
+# Escape hatches: DSH_BUDGET_GUARD=off at launch, or a "!nobudget" message prefix.
+# Overrides: DSH_BUDGET_GUARD_SOFT_STEPS / _SOFT_TOKENS / _HARD_STEPS / _HARD_TOKENS.
+#
+# Override any tier here (root / longRunRoot / child) or with flat fields
+# (softSteps, softTokens, hardSteps, hardTokens), which apply to every tier.
+- insert:
+    - id: budget-guard
+      name: '@garinz/dsh-budget-guard'
+      config: {}

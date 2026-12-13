@@ -1,0 +1,50 @@
+{
+  "name": "@garinz/dsh-budget-guard",
+  "version": "1.3.0",
+  "type": "module",
+  "description": "Tiered soft/hard budget fuse for DeepSeek Harness, with schema-aware handoff hints.",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test budget-guard.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "budget",
+    "guard",
+    "context",
+    "handoff"
+  ],
+  "author": "garin",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.15"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GarinZ/dsh-budget-guard.git"
+  },
+  "homepage": "https://github.com/GarinZ/dsh-budget-guard#readme",
+  "bugs": {
+    "url": "https://github.com/GarinZ/dsh-budget-guard/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
